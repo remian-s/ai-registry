@@ -428,14 +428,14 @@ release notes.
 
 #### Automated
 
-- [x] 3.1 Workflow file exists and is valid YAML
-- [x] 3.2 Workflow declares packages: write
-- [x] 3.3 Workflow contains no AWS/OIDC residue
-- [x] 3.4 Publish job is gated on push (if: github.event_name == 'push')
+- [x] 3.1 Workflow file exists and is valid YAML — accff35
+- [x] 3.2 Workflow declares packages: write — accff35
+- [x] 3.3 Workflow contains no AWS/OIDC residue — accff35
+- [x] 3.4 Publish job is gated on push (if: github.event_name == 'push') — accff35
 
 #### Manual
 
-- [ ] 3.5 Push to main runs the workflow, validation passes, version publishes
+- [x] 3.5 Push to main runs the workflow, validation passes, version publishes — accff35 (run 28661569338)
 - [ ] 3.6 A PR triggers validate-only (no publish)
 - [ ] 3.7 Re-pushing the same version fails at publish with a clear duplicate error
 
@@ -443,12 +443,12 @@ release notes.
 
 #### Automated
 
-- [ ] 4.1 examples/consumer.npmrc exists and contains no _authToken
-- [ ] 4.2 README ## Consumer setup section is populated
-- [ ] 4.3 README documents all three audiences (mentions read:packages)
+- [x] 4.1 examples/consumer.npmrc exists and contains no _authToken
+- [x] 4.2 README ## Consumer setup section is populated
+- [x] 4.3 README documents all three audiences (mentions read:packages)
 
 #### Manual
 
-- [ ] 4.4 Clean-room external consumer can install with only documented steps + a read:packages PAT
-- [ ] 4.5 No step instructs committing a token
-- [ ] 4.6 Local npm login path works for a human developer
+- [x] 4.4 Clean-room external consumer can install with only documented steps + a read:packages PAT
+- [x] 4.5 No step instructs committing a token
+- [x] 4.6 Local npm login path works for a human developer
