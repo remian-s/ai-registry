@@ -412,26 +412,26 @@ release notes.
 
 #### Automated
 
-- [x] 2.1 install.js, uninstall.js, bin/cli.js all pass node --check
-- [x] 2.2 Scratch install creates skill, sentinel block, and manifest
-- [x] 2.3 Running installer twice produces no duplicate rules block
-- [x] 2.4 Uninstall removes installed files, sentinel block, and manifest
-- [x] 2.5 Simulated installer failure still exits 0 (postinstall non-fatal)
+- [x] 2.1 install.js, uninstall.js, bin/cli.js all pass node --check — 7cc9a65
+- [x] 2.2 Scratch install creates skill, sentinel block, and manifest — 7cc9a65
+- [x] 2.3 Running installer twice produces no duplicate rules block — 7cc9a65
+- [x] 2.4 Uninstall removes installed files, sentinel block, and manifest — 7cc9a65
+- [x] 2.5 Simulated installer failure still exits 0 (postinstall non-fatal) — 7cc9a65
 
 #### Manual
 
-- [x] 2.6 Sentinel block placement in a real CLAUDE.md reads correctly
-- [x] 2.7 npx-mode install copies files rather than linking
-- [x] 2.8 Manifest contents are accurate and sufficient to reverse the install
+- [x] 2.6 Sentinel block placement in a real CLAUDE.md reads correctly — 7cc9a65
+- [x] 2.7 npx-mode install copies files rather than linking — 7cc9a65
+- [x] 2.8 Manifest contents are accurate and sufficient to reverse the install — 7cc9a65
 
 ### Phase 3: Publish CI Workflow
 
 #### Automated
 
-- [ ] 3.1 Workflow file exists and is valid YAML
-- [ ] 3.2 Workflow declares packages: write
-- [ ] 3.3 Workflow contains no AWS/OIDC residue
-- [ ] 3.4 Publish job is gated on push (if: github.event_name == 'push')
+- [x] 3.1 Workflow file exists and is valid YAML
+- [x] 3.2 Workflow declares packages: write
+- [x] 3.3 Workflow contains no AWS/OIDC residue
+- [x] 3.4 Publish job is gated on push (if: github.event_name == 'push')
 
 #### Manual
 

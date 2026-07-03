@@ -1,0 +1,92 @@
+name: Publish AI Toolkit
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+# Publishing uses the built-in ephemeral GITHUB_TOKEN — no cloud IAM roles,
+# no OIDC token exchange, no external managed artifact registry.
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@remian-s"
+
+      - name: Validate package.json fields
+        run: |
+          node - <<'EOF'
+          const pkg = require('./package.json');
+          const missing = [];
+          if (!pkg.name) missing.push('name');
+          if (!pkg.version) missing.push('version');
+          if (!(pkg.publishConfig && pkg.publishConfig.registry)) missing.push('publishConfig.registry');
+          if (missing.length) {
+            console.error('package.json missing: ' + missing.join(', '));
+            process.exit(1);
+          }
+          console.log('package.json OK: ' + pkg.name + '@' + pkg.version);
+          EOF
+
+      - name: Validate skill frontmatter
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = 'skills/code-review';
+          const file = path.join(dir, 'SKILL.md');
+          if (!fs.existsSync(file)) {
+            console.error('Missing ' + file);
+            process.exit(1);
+          }
+          const text = fs.readFileSync(file, 'utf8');
+          const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+          if (!m) {
+            console.error(file + ': no YAML frontmatter');
+            process.exit(1);
+          }
+          const fm = m[1];
+          const nameMatch = fm.match(/^name:\s*(.+)$/m);
+          const hasDescription = /^description:\s*/m.test(fm);
+          if (!nameMatch) { console.error(file + ': frontmatter missing name'); process.exit(1); }
+          if (!hasDescription) { console.error(file + ': frontmatter missing description'); process.exit(1); }
+          const name = nameMatch[1].trim();
+          const expected = path.basename(dir);
+          if (name !== expected) {
+            console.error(file + ': frontmatter name "' + name + '" != directory "' + expected + '"');
+            process.exit(1);
+          }
+          console.log('skill frontmatter OK: ' + name);
+          EOF
+
+      - name: Pack dry-run
+        run: npm pack --dry-run
+
+  publish:
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@remian-s"
+
+      - name: Publish to GitHub Packages
+        run: npm publish --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
