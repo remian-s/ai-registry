@@ -1,0 +1,26 @@
+{
+  "name": "@remian-s/ai-toolkit",
+  "version": "0.1.0",
+  "description": "Team AI artifacts (skills + engineering conventions) distributed through GitHub Packages",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "skills/",
+    "rules/",
+    "install.js",
+    "uninstall.js",
+    "README.md"
+  ],
+  "bin": {
+    "ai-toolkit": "bin/cli.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  }
+}
