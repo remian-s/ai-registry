@@ -1,6 +1,6 @@
 {
   "name": "@remian-s/ai-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Team AI artifacts (skills + engineering conventions) distributed through GitHub Packages",
   "license": "UNLICENSED",
   "engines": {
