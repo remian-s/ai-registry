@@ -397,32 +397,32 @@ release notes.
 
 #### Automated
 
-- [x] 1.1 package.json is valid JSON
-- [x] 1.2 npm pack --dry-run lists only the intended files
-- [x] 1.3 Committed .npmrc contains no token
-- [x] 1.4 rules/CLAUDE.md and README.md exist and are non-empty
+- [x] 1.1 package.json is valid JSON — 04a4ad2
+- [x] 1.2 npm pack --dry-run lists only the intended files — 04a4ad2
+- [x] 1.3 Committed .npmrc contains no token — 04a4ad2
+- [x] 1.4 rules/CLAUDE.md and README.md exist and are non-empty — 04a4ad2
 
 #### Manual
 
-- [x] 1.5 rules/CLAUDE.md faithfully reflects context/conventions.md
-- [x] 1.6 Package name/scope matches the intended GitHub owner (@remian-s)
-- [x] 1.7 README reads clearly for a first-time consumer
+- [x] 1.5 rules/CLAUDE.md faithfully reflects context/conventions.md — 04a4ad2
+- [x] 1.6 Package name/scope matches the intended GitHub owner (@remian-s) — 04a4ad2
+- [x] 1.7 README reads clearly for a first-time consumer — 04a4ad2
 
 ### Phase 2: Installer, Uninstaller & Manifest
 
 #### Automated
 
-- [ ] 2.1 install.js, uninstall.js, bin/cli.js all pass node --check
-- [ ] 2.2 Scratch install creates skill, sentinel block, and manifest
-- [ ] 2.3 Running installer twice produces no duplicate rules block
-- [ ] 2.4 Uninstall removes installed files, sentinel block, and manifest
-- [ ] 2.5 Simulated installer failure still exits 0 (postinstall non-fatal)
+- [x] 2.1 install.js, uninstall.js, bin/cli.js all pass node --check
+- [x] 2.2 Scratch install creates skill, sentinel block, and manifest
+- [x] 2.3 Running installer twice produces no duplicate rules block
+- [x] 2.4 Uninstall removes installed files, sentinel block, and manifest
+- [x] 2.5 Simulated installer failure still exits 0 (postinstall non-fatal)
 
 #### Manual
 
-- [ ] 2.6 Sentinel block placement in a real CLAUDE.md reads correctly
-- [ ] 2.7 npx-mode install copies files rather than linking
-- [ ] 2.8 Manifest contents are accurate and sufficient to reverse the install
+- [x] 2.6 Sentinel block placement in a real CLAUDE.md reads correctly
+- [x] 2.7 npx-mode install copies files rather than linking
+- [x] 2.8 Manifest contents are accurate and sufficient to reverse the install
 
 ### Phase 3: Publish CI Workflow
 
