@@ -14,7 +14,7 @@ metadata:
 
 # Code Review
 
-Automated code review based on team engineering conventions. Analyzes code changes and reports findings organized by severity.
+Automated code review based on team engineering conventions. Analyzes code changes and reports findings organized by severity. Test change
 
 ## Process
 

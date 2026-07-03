@@ -1,0 +1,40 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# cloudflare
+.dev.vars
+.wrangler/
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# supabase studio scratch queries
+supabase/snippets/
+
+# playwright-cli tool scratch dir (auth state, seed specs) — not source
+.playwright-cli/
+
+# playwright e2e: stored auth state + run artifacts
+e2e/.auth/
+test-results/
+playwright-report/
+playwright/.cache/

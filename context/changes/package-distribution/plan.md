@@ -443,12 +443,12 @@ release notes.
 
 #### Automated
 
-- [x] 4.1 examples/consumer.npmrc exists and contains no _authToken
-- [x] 4.2 README ## Consumer setup section is populated
-- [x] 4.3 README documents all three audiences (mentions read:packages)
+- [x] 4.1 examples/consumer.npmrc exists and contains no _authToken — b41b4f4
+- [x] 4.2 README ## Consumer setup section is populated — b41b4f4
+- [x] 4.3 README documents all three audiences (mentions read:packages) — b41b4f4
 
 #### Manual
 
-- [x] 4.4 Clean-room external consumer can install with only documented steps + a read:packages PAT
-- [x] 4.5 No step instructs committing a token
-- [x] 4.6 Local npm login path works for a human developer
+- [x] 4.4 Clean-room external consumer can install with only documented steps + a read:packages PAT — b41b4f4
+- [x] 4.5 No step instructs committing a token — b41b4f4
+- [x] 4.6 Local npm login path works for a human developer — b41b4f4
